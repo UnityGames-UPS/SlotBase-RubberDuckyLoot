@@ -1,0 +1,337 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84a92b25f83d49b9bc132d206b370281, type: 3}
+  m_Name: Diamond and riches_numbers
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TMP_SpriteAsset
+  m_Version: 1.1.0
+  m_FaceInfo:
+    m_FaceIndex: 0
+    m_FamilyName: 
+    m_StyleName: 
+    m_PointSize: 0
+    m_Scale: 0
+    m_UnitsPerEM: 0
+    m_LineHeight: 0
+    m_AscentLine: 0
+    m_CapLine: 0
+    m_MeanLine: 0
+    m_Baseline: 0
+    m_DescentLine: 0
+    m_SuperscriptOffset: 0
+    m_SuperscriptSize: 0
+    m_SubscriptOffset: 0
+    m_SubscriptSize: 0
+    m_UnderlineOffset: 0
+    m_UnderlineThickness: 0
+    m_StrikethroughOffset: 0
+    m_StrikethroughThickness: 0
+    m_TabWidth: 0
+  m_Material: {fileID: 6041923687647243657}
+  spriteSheet: {fileID: 2800000, guid: b8b83fe2692542e4eb2338eb730f7440, type: 3}
+  m_SpriteCharacterTable:
+  - m_ElementType: 2
+    m_Unicode: 65534
+    m_GlyphIndex: 0
+    m_Scale: 1
+    m_Name: Diamond and riches_numbers_0
+  - m_ElementType: 2
+    m_Unicode: 65534
+    m_GlyphIndex: 1
+    m_Scale: 1
+    m_Name: Diamond and riches_numbers_1
+  - m_ElementType: 2
+    m_Unicode: 65534
+    m_GlyphIndex: 2
+    m_Scale: 1
+    m_Name: Diamond and riches_numbers_3
+  - m_ElementType: 2
+    m_Unicode: 65534
+    m_GlyphIndex: 3
+    m_Scale: 1
+    m_Name: Diamond and riches_numbers_2
+  - m_ElementType: 2
+    m_Unicode: 65534
+    m_GlyphIndex: 4
+    m_Scale: 1
+    m_Name: Diamond and riches_numbers_6
+  - m_ElementType: 2
+    m_Unicode: 65534
+    m_GlyphIndex: 5
+    m_Scale: 1
+    m_Name: Diamond and riches_numbers_4
+  - m_ElementType: 2
+    m_Unicode: 65534
+    m_GlyphIndex: 6
+    m_Scale: 1
+    m_Name: Diamond and riches_numbers_5
+  - m_ElementType: 2
+    m_Unicode: 65534
+    m_GlyphIndex: 7
+    m_Scale: 1
+    m_Name: Diamond and riches_numbers_7
+  - m_ElementType: 2
+    m_Unicode: 65534
+    m_GlyphIndex: 8
+    m_Scale: 1
+    m_Name: Diamond and riches_numbers_10
+  - m_ElementType: 2
+    m_Unicode: 65534
+    m_GlyphIndex: 9
+    m_Scale: 1
+    m_Name: Diamond and riches_numbers_9
+  - m_ElementType: 2
+    m_Unicode: 65534
+    m_GlyphIndex: 10
+    m_Scale: 1
+    m_Name: Diamond and riches_numbers_8
+  - m_ElementType: 2
+    m_Unicode: 65534
+    m_GlyphIndex: 11
+    m_Scale: 1
+    m_Name: Diamond and riches_numbers_11
+  m_GlyphTable:
+  - m_Index: 0
+    m_Metrics:
+      m_Width: 91
+      m_Height: 182
+      m_HorizontalBearingX: -45.5
+      m_HorizontalBearingY: 91
+      m_HorizontalAdvance: 91
+    m_GlyphRect:
+      m_X: 77
+      m_Y: 737
+      m_Width: 91
+      m_Height: 182
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
+    sprite: {fileID: 1429614280674074676, guid: b8b83fe2692542e4eb2338eb730f7440, type: 3}
+  - m_Index: 1
+    m_Metrics:
+      m_Width: 116
+      m_Height: 185
+      m_HorizontalBearingX: -58
+      m_HorizontalBearingY: 92.5
+      m_HorizontalAdvance: 116
+    m_GlyphRect:
+      m_X: 321
+      m_Y: 734
+      m_Width: 116
+      m_Height: 185
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
+    sprite: {fileID: -1356065234309420330, guid: b8b83fe2692542e4eb2338eb730f7440, type: 3}
+  - m_Index: 2
+    m_Metrics:
+      m_Width: 124
+      m_Height: 182
+      m_HorizontalBearingX: -62
+      m_HorizontalBearingY: 91
+      m_HorizontalAdvance: 124
+    m_GlyphRect:
+      m_X: 812
+      m_Y: 734
+      m_Width: 124
+      m_Height: 182
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
+    sprite: {fileID: 4399012149709709113, guid: b8b83fe2692542e4eb2338eb730f7440, type: 3}
+  - m_Index: 3
+    m_Metrics:
+      m_Width: 119
+      m_Height: 188
+      m_HorizontalBearingX: -59.5
+      m_HorizontalBearingY: 94
+      m_HorizontalAdvance: 119
+    m_GlyphRect:
+      m_X: 565
+      m_Y: 731
+      m_Width: 119
+      m_Height: 188
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
+    sprite: {fileID: -107576325531943222, guid: b8b83fe2692542e4eb2338eb730f7440, type: 3}
+  - m_Index: 4
+    m_Metrics:
+      m_Width: 100
+      m_Height: 182
+      m_HorizontalBearingX: -50
+      m_HorizontalBearingY: 91
+      m_HorizontalAdvance: 100
+    m_GlyphRect:
+      m_X: 573
+      m_Y: 408
+      m_Width: 100
+      m_Height: 182
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
+    sprite: {fileID: 7550273504727904636, guid: b8b83fe2692542e4eb2338eb730f7440, type: 3}
+  - m_Index: 5
+    m_Metrics:
+      m_Width: 121
+      m_Height: 185
+      m_HorizontalBearingX: -60.5
+      m_HorizontalBearingY: 92.5
+      m_HorizontalAdvance: 121
+    m_GlyphRect:
+      m_X: 57
+      m_Y: 405
+      m_Width: 121
+      m_Height: 185
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
+    sprite: {fileID: 6045449743761502151, guid: b8b83fe2692542e4eb2338eb730f7440, type: 3}
+  - m_Index: 6
+    m_Metrics:
+      m_Width: 121
+      m_Height: 188
+      m_HorizontalBearingX: -60.5
+      m_HorizontalBearingY: 94
+      m_HorizontalAdvance: 121
+    m_GlyphRect:
+      m_X: 320
+      m_Y: 405
+      m_Width: 121
+      m_Height: 188
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
+    sprite: {fileID: -2530579361999314725, guid: b8b83fe2692542e4eb2338eb730f7440, type: 3}
+  - m_Index: 7
+    m_Metrics:
+      m_Width: 120
+      m_Height: 188
+      m_HorizontalBearingX: -60
+      m_HorizontalBearingY: 94
+      m_HorizontalAdvance: 120
+    m_GlyphRect:
+      m_X: 822
+      m_Y: 405
+      m_Width: 120
+      m_Height: 188
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
+    sprite: {fileID: -6083702919279439418, guid: b8b83fe2692542e4eb2338eb730f7440, type: 3}
+  - m_Index: 8
+    m_Metrics:
+      m_Width: 53
+      m_Height: 53
+      m_HorizontalBearingX: -60
+      m_HorizontalBearingY: -38
+      m_HorizontalAdvance: 53
+    m_GlyphRect:
+      m_X: 598
+      m_Y: 63
+      m_Width: 53
+      m_Height: 53
+    m_Scale: 0.3
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
+    sprite: {fileID: -1662578472186012674, guid: b8b83fe2692542e4eb2338eb730f7440, type: 3}
+  - m_Index: 9
+    m_Metrics:
+      m_Width: 119
+      m_Height: 188
+      m_HorizontalBearingX: -59.5
+      m_HorizontalBearingY: 94
+      m_HorizontalAdvance: 119
+    m_GlyphRect:
+      m_X: 313
+      m_Y: 60
+      m_Width: 119
+      m_Height: 188
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
+    sprite: {fileID: 4397971236573205337, guid: b8b83fe2692542e4eb2338eb730f7440, type: 3}
+  - m_Index: 10
+    m_Metrics:
+      m_Width: 121
+      m_Height: 188
+      m_HorizontalBearingX: -60.5
+      m_HorizontalBearingY: 94
+      m_HorizontalAdvance: 121
+    m_GlyphRect:
+      m_X: 58
+      m_Y: 58
+      m_Width: 121
+      m_Height: 188
+    m_Scale: 1
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
+    sprite: {fileID: 7425138399629003272, guid: b8b83fe2692542e4eb2338eb730f7440, type: 3}
+  - m_Index: 11
+    m_Metrics:
+      m_Width: 49
+      m_Height: 73
+      m_HorizontalBearingX: -80
+      m_HorizontalBearingY: -43
+      m_HorizontalAdvance: 49
+    m_GlyphRect:
+      m_X: 856
+      m_Y: 42
+      m_Width: 49
+      m_Height: 73
+    m_Scale: 0.4
+    m_AtlasIndex: 0
+    m_ClassDefinitionType: 0
+    sprite: {fileID: 8583165542809048055, guid: b8b83fe2692542e4eb2338eb730f7440, type: 3}
+  spriteInfoList: []
+  fallbackSpriteAssets: []
+--- !u!21 &6041923687647243657
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Diamond and riches_numbers Material
+  m_Shader: {fileID: 4800000, guid: cf81c85f95fe47e1a27f6ae460cf182c, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: b8b83fe2692542e4eb2338eb730f7440, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _ColorMask: 15
+    - _CullMode: 0
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _UseUIAlphaClip: 0
+    m_Colors:
+    - _ClipRect: {r: -32767, g: -32767, b: 32767, a: 32767}
+    - _Color: {r: 1, g: 1, b: 1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
