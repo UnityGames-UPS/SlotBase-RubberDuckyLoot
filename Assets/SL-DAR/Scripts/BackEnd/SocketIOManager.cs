@@ -340,7 +340,7 @@ public class SocketIOManager : MonoBehaviour
 
   private void OnResultReceived(string jsonData)
   {
-    if (!jsonData.Contains("\"id\":\"spinResult\"") && !jsonData.Contains("\"id\":\"ResultData\""))
+    if (!jsonData.Contains("\"id\":\"spinResult\"") && !jsonData.Contains("\"id\":\"ResultData\"") && !jsonData.Contains("\"matrix\""))
     {
       return;
     }

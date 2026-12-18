@@ -121,7 +121,7 @@ public class SymbolInfoCard : MonoBehaviour
         {
             infoText.alignment = TextAlignmentOptions.Center;
             infoText.enableWordWrapping = true;
-            infoText.text = "Substitutes For All Symbols Except Scatter";
+            infoText.text = "Substitutes For All Symbols Except Bonus";
         }
         else
         {

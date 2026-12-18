@@ -1,19 +1,10 @@
 fileFormatVersion: 2
-guid: 3659b2a0c1d794440b53597f141d897d
+guid: ae62cf75e520c8a42b0adc596040fdef
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2347627028191108531
-    second: 0.20_0
-  - first:
-      213: 1764953960004187108
-    second: 0.20_1
-  - first:
-      213: 2338643239434218794
-    second: 0.20_2
-  - first:
-      213: 4466888643921588389
-    second: 0.20_3
+      213: -5079637542276462550
+    second: rubber_ducky_loot_bg_4056_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -55,7 +46,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 2
+  spriteMode: 1
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -84,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -135,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: 0.20_0
+      name: rubber_ducky_loot_bg_4056_0
       rect:
         serializedVersion: 2
-        x: 19
-        y: 99
-        width: 105
-        height: 161
+        x: 0
+        y: 0
+        width: 4056
+        height: 4056
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -150,74 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d422097f7ad8b6fd0800000000000000
-      internalID: -2347627028191108531
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 0.20_1
-      rect:
-        serializedVersion: 2
-        x: 122
-        y: 101
-        width: 40
-        height: 40
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4e3f7f686406e7810800000000000000
-      internalID: 1764953960004187108
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 0.20_2
-      rect:
-        serializedVersion: 2
-        x: 172
-        y: 103
-        width: 100
-        height: 156
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a2d68d6b2a7847020800000000000000
-      internalID: 2338643239434218794
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: 0.20_3
-      rect:
-        serializedVersion: 2
-        x: 271
-        y: 98
-        width: 105
-        height: 161
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5a03c281e839dfd30800000000000000
-      internalID: 4466888643921588389
+      spriteID: a288fd081908189b0800000000000000
+      internalID: -5079637542276462550
       vertices: []
       indices: 
       edges: []
@@ -226,7 +151,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 5e97eb03825dee720800000000000000
     internalID: 0
     vertices: []
     indices: 
@@ -236,10 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      0.20_0: -2347627028191108531
-      0.20_1: 1764953960004187108
-      0.20_2: 2338643239434218794
-      0.20_3: 4466888643921588389
+      rubber_ducky_loot_bg_4056_0: -5079637542276462550
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

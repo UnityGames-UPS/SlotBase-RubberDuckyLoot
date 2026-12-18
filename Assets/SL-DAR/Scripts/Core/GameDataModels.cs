@@ -96,6 +96,11 @@ internal class ServerFeatures
     public double baseCoinValue = 1;
 
     public MoneyBagFeature moneyBag;
+
+    // Rubber Ducky Loot
+    public BonusFeature bonus;
+    public FreeSpinFeature freeSpin;
+    public RedHotRespinFeature redHotRespin;
     public FreeGamesFeature freeGames;
     public int betMultiplier;
     public int maxWinMultiplier;
@@ -128,6 +133,30 @@ internal class FreeGamesFeature
     public int maxFreeSpins;
     public int triggerCount;
     public int retriggerSpinsCount;
+}
+
+// Rubber Ducky Loot game:init features
+[Serializable]
+internal class BonusFeature
+{
+    public List<double> payOut;
+    public int minScatterTrigger;
+    public int minFreeSpinTrigger;
+}
+
+[Serializable]
+internal class FreeSpinFeature
+{
+    public int count;
+    public bool isEnabled;
+    public double multiplier;
+}
+
+[Serializable]
+internal class RedHotRespinFeature
+{
+    public bool isEnabled;
+    public double extraBonusChance;
 }
 
 [Serializable]
@@ -194,7 +223,7 @@ internal class ServerPayload
     public double grandTotalWin;
     public List<ServerWinLine> winningLines;
     public List<ServerWinLine> lineWins;
-    public ServerScatterWin scatterWin;
+    public double scatterWin;
     public ResultFeatures features;
 
     public int scatterCount;
@@ -206,6 +235,17 @@ internal class ServerPayload
     public List<ServerWaysWin> waysWins;
     public ServerMoneyBagResult moneyBag;
     public ServerFreeGamesResult freeGames;
+
+    // Rubber Ducky Loot result fields
+    public double baseWin;
+    public int bonusCount;
+    public bool respinTriggered;
+    public List<List<string>> respinMatrix;
+    public List<List<int>> heldBonusPositions;
+    public bool freeSpinTriggered;
+    public int freeSpinsRemaining;
+    public int freeSpinsTotal;
+    public double freeSpinMultiplier;
 }
 
 [Serializable]
@@ -328,6 +368,13 @@ internal class GameConfig
     public int freeGamesRetriggerSpinsCount;
     public ExtraSpinsData extraSpinsData;
 
+    // Rubber Ducky Loot
+    public List<double> bonusPayOut;
+    public int bonusMinForRespin = 2;
+    public int bonusMinForFreeSpins = 3;
+    public bool respinEnabled;
+    public double respinExtraBonusChance;
+
     public ScatterFeature scatterFeature;
     public WildSubstitutionFeature wildSubstitution;
 }
@@ -378,6 +425,21 @@ internal class SpinResult
     public double totalBetAmount;
 
     public MoneyBagResultData moneyBagData;
+
+    // Rubber Ducky Loot
+    public double baseWin;
+    public int bonusCount;
+    public double scatterWinAmount;
+    public bool respinTriggered;
+    public List<List<int>> respinMatrix;     // screen after the respin, same layout as resultMatrix; null when there is no respin
+    public List<int> heldBonusPositions;     // held Bonus cells on the first screen, flat index (row * reelCount + col)
+    public List<int> heldBonusReels;         // distinct reel indexes that contain a held Bonus (whole reel stays on the respin)
+    public bool freeSpinTriggered;           // 3+ Bonus on the final screen (also true for a retrigger)
+    public int freeSpinsRemaining;
+    public int freeSpinsTotal;
+    public double freeSpinMultiplier = 1;
+    public bool isFreeSpinResult;            // this spin was played as a free spin (backend multiplier above 1)
+    public bool isFreeSpinRetrigger;         // trigger that happened during free spins
 }
 
 [Serializable]
@@ -493,8 +555,8 @@ internal static class InitDataConverter
         {
             foreach (var serverSymbol in serverData.uiData.paylines.symbols)
             {
-                bool isWildSymbol = serverSymbol.group == "wild" || serverSymbol.name == "Wild";
-                bool isScatterSymbol = serverSymbol.group == "scatter" || serverSymbol.name == "Scatter";
+                bool isWildSymbol = serverSymbol.group == "wild" || serverSymbol.name == "Wild" || serverSymbol.name == "Double";
+                bool isScatterSymbol = serverSymbol.group == "scatter" || serverSymbol.name == "Scatter" || serverSymbol.name == "Bonus";
 
                 var symbolInfo = new SymbolInfo
                 {
@@ -512,6 +574,9 @@ internal static class InitDataConverter
                     symbolInfo.multipliers.AddRange(serverSymbol.multiplier);
                 else
                     symbolInfo.multipliers.Add(serverSymbol.payout);
+
+                // This game's backend sends multipliers lowest match first (3x, 4x, 5x); the symbol card expects 5x first
+                symbolInfo.multipliers.Reverse();
 
                 if (isWildSymbol) config.wildSymbolId = serverSymbol.id;
                 if (isScatterSymbol) config.scatterSymbolId = serverSymbol.id;
@@ -543,6 +608,35 @@ internal static class InitDataConverter
                 config.freeGamesTriggerCount = fgf.triggerCount > 0 ? fgf.triggerCount : 3;
                 config.freeGamesRetriggerSpinsCount = fgf.retriggerSpinsCount;
             }
+
+            // Rubber Ducky Loot
+            var bonusFeature = serverData.features.bonus;
+            if (bonusFeature != null)
+            {
+                config.bonusPayOut = bonusFeature.payOut;
+                if (bonusFeature.minScatterTrigger > 0) config.bonusMinForRespin = bonusFeature.minScatterTrigger;
+                if (bonusFeature.minFreeSpinTrigger > 0) config.bonusMinForFreeSpins = bonusFeature.minFreeSpinTrigger;
+            }
+
+            var respinFeature = serverData.features.redHotRespin;
+            if (respinFeature != null)
+            {
+                config.respinEnabled = respinFeature.isEnabled;
+                config.respinExtraBonusChance = respinFeature.extraBonusChance;
+            }
+
+            var freeSpinFeature = serverData.features.freeSpin;
+            if (freeSpinFeature != null)
+            {
+                config.freeGamesEnabled = freeSpinFeature.isEnabled;
+                config.initialFreeSpins = freeSpinFeature.count;
+                config.freeGamesSpinsCount = freeSpinFeature.count;
+                config.freeGamesMultiplier = freeSpinFeature.multiplier > 0 ? freeSpinFeature.multiplier : 1;
+                config.freeGamesTriggerCount = config.bonusMinForFreeSpins;
+                // Seen in the backend logs: 3+ Bonus during free spins add the same count again, with no cap
+                config.freeGamesRetrigger = true;
+                config.freeGamesRetriggerSpinsCount = freeSpinFeature.count;
+            }
         }
 
         return config;
@@ -562,7 +656,7 @@ internal static class InitDataConverter
         double winAmountVal = 0;
         if (serverResponse.payload != null)
         {
-            winAmountVal = serverResponse.payload.winAmount > 0 ? serverResponse.payload.winAmount : serverResponse.payload.totalWin;
+            winAmountVal = Math.Round(serverResponse.payload.winAmount > 0 ? serverResponse.payload.winAmount : serverResponse.payload.totalWin, 2);
         }
 
         double totalPay = (gameConfig != null && gameConfig.creditDivisor > 0) ? betAmount * gameConfig.creditDivisor : betAmount;
@@ -621,21 +715,57 @@ internal static class InitDataConverter
             });
         }
 
-        ServerScatterWin scatterWin = serverResponse.payload?.scatterWin;
-        if (scatterWin != null && scatterWin.payout > 0)
+        // Rubber Ducky Loot: scatterWin is a plain number with no positions; the Bonus cells are found in the matrix
+        double scatterWinAmount = serverResponse.payload != null ? serverResponse.payload.scatterWin : 0;
+        if (scatterWinAmount > 0)
         {
-            List<int> scatterWinFlatPositions = FlattenPositionObjects(scatterWin.positions, reelCountForScatter);
+            int scatterId = gameConfig != null ? gameConfig.scatterSymbolId : 0;
+            var scatterMatrix = ConvertReelsToMatrix(serverResponse.payload?.reels, serverResponse.payload?.respinMatrix ?? serverResponse.matrix, serverResponse.payload?.waysWins, gameConfig);
+            List<int> scatterWinFlatPositions = new List<int>();
+            for (int col = 0; col < scatterMatrix.Count; col++)
+            {
+                for (int row = 0; row < scatterMatrix[col].Count; row++)
+                {
+                    if (scatterMatrix[col][row] == scatterId)
+                        scatterWinFlatPositions.Add(row * reelCountForScatter + col);
+                }
+            }
             if (scatterWinFlatPositions.Count > 0)
             {
                 combinedWinLines.Add(new WinLine
                 {
                     lineId = -1,
-                    symbolId = gameConfig != null ? gameConfig.scatterSymbolId : 12,
+                    symbolId = scatterId,
                     positions = scatterWinFlatPositions,
-                    winAmount = scatterWin.payout
+                    winAmount = Math.Round(scatterWinAmount, 2)
                 });
             }
         }
+
+        // Rubber Ducky Loot: respin screen, held Bonus cells and free spin state
+        var rdPayload = serverResponse.payload;
+        List<List<int>> respinMatrixConverted = null;
+        var heldBonusFlat = new List<int>();
+        var heldBonusReelList = new List<int>();
+        if (rdPayload != null && rdPayload.respinMatrix != null && rdPayload.respinMatrix.Count > 0)
+        {
+            respinMatrixConverted = ConvertReelsToMatrix(null, rdPayload.respinMatrix, null, gameConfig);
+        }
+        if (rdPayload != null && rdPayload.heldBonusPositions != null)
+        {
+            foreach (var held in rdPayload.heldBonusPositions)
+            {
+                if (held != null && held.Count >= 2)
+                {
+                    heldBonusFlat.Add(held[0] * reelCountForScatter + held[1]);
+                    if (!heldBonusReelList.Contains(held[1])) heldBonusReelList.Add(held[1]);
+                }
+            }
+        }
+        double fsMultiplier = (rdPayload != null && rdPayload.freeSpinMultiplier > 0) ? rdPayload.freeSpinMultiplier : 1;
+        // Free spins carry the x3 multiplier and normal spins send 1. freeSpinsTotal stays at its old value after a round, so it is not used for this.
+        bool isFsResult = fsMultiplier > 1;
+        bool fsTriggered = rdPayload != null && rdPayload.freeSpinTriggered;
 
         var result = new SpinResult
         {
@@ -690,7 +820,22 @@ internal static class InitDataConverter
                     creditsAwarded = serverResponse.payload.moneyBag.result.creditsAwarded,
                     winInCash = serverResponse.payload.moneyBag.result.winInCash
                 }
-                : null
+                : null,
+
+            // Rubber Ducky Loot
+            baseWin = rdPayload != null ? Math.Round(rdPayload.baseWin, 2) : 0,
+            bonusCount = rdPayload != null ? rdPayload.bonusCount : 0,
+            scatterWinAmount = Math.Round(scatterWinAmount, 2),
+            respinTriggered = rdPayload != null && rdPayload.respinTriggered,
+            respinMatrix = respinMatrixConverted,
+            heldBonusPositions = heldBonusFlat,
+            heldBonusReels = heldBonusReelList,
+            freeSpinTriggered = fsTriggered,
+            freeSpinsRemaining = rdPayload != null ? rdPayload.freeSpinsRemaining : 0,
+            freeSpinsTotal = rdPayload != null ? rdPayload.freeSpinsTotal : 0,
+            freeSpinMultiplier = fsMultiplier,
+            isFreeSpinResult = isFsResult,
+            isFreeSpinRetrigger = fsTriggered && isFsResult
         };
 
         return result;
@@ -854,7 +999,7 @@ internal static class InitDataConverter
                 }
 
                 int effectiveLineId = line.lineIndex >= 0 ? line.lineIndex : (line.lineId >= 0 ? line.lineId : index++);
-                double effectiveWinAmount = line.payout > 0 ? line.payout : line.winAmount;
+                double effectiveWinAmount = Math.Round(line.payout > 0 ? line.payout : line.winAmount, 2);
 
                 winLines.Add(new WinLine
                 {

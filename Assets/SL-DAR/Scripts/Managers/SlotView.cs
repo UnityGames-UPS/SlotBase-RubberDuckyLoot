@@ -10,36 +10,32 @@ public class SlotView : MonoBehaviour
     [SerializeField] private GameManager gameManager;
 
     [Header("Symbol Sprites - Assign by Name")]
-    [SerializeField] private Sprite spriteWild;     // 0
-    [SerializeField] private Sprite spriteCar;      // 1
-    [SerializeField] private Sprite spriteBoat;     // 2
-    [SerializeField] private Sprite spriteWatch;    // 3
-    [SerializeField] private Sprite spriteDiamond;  // 4
-    [SerializeField] private Sprite spriteCash;     // 5
-    [SerializeField] private Sprite spriteA;        // 6
-    [SerializeField] private Sprite spriteK;        // 7
-    [SerializeField] private Sprite spriteQ;        // 8
-    [SerializeField] private Sprite spriteJ;        // 9
-    [SerializeField] private Sprite spriteTen;      // 10
-    [SerializeField] private Sprite spriteNine;     // 11
-    [SerializeField] private Sprite spriteScatter;  // 12
+    [SerializeField] private Sprite spriteBonus;       // 0
+    [SerializeField] private Sprite spriteDouble;      // 1
+    [SerializeField] private Sprite spriteRed7;        // 2
+    [SerializeField] private Sprite spriteBell;        // 3
+    [SerializeField] private Sprite spriteB3R;         // 4
+    [SerializeField] private Sprite spriteB2R;         // 5
+    [SerializeField] private Sprite spriteB1R;         // 6
+    [SerializeField] private Sprite spriteWatermelon;  // 7
+    [SerializeField] private Sprite spriteOrange;      // 8
+    [SerializeField] private Sprite spritePlum;        // 9
+    [SerializeField] private Sprite spriteCherry;      // 10
 
     private Sprite[] symbolSprites;
 
     [Header("Win Animation Sprite Arrays for All Icons")]
-    [SerializeField] private List<Sprite> animSpritesWild;     // 0
-    [SerializeField] private List<Sprite> animSpritesCar;      // 1
-    [SerializeField] private List<Sprite> animSpritesBoat;     // 2
-    [SerializeField] private List<Sprite> animSpritesWatch;    // 3
-    [SerializeField] private List<Sprite> animSpritesDiamond;  // 4
-    [SerializeField] private List<Sprite> animSpritesCash;     // 5
-    [SerializeField] private List<Sprite> animSpritesA;        // 6
-    [SerializeField] private List<Sprite> animSpritesK;        // 7
-    [SerializeField] private List<Sprite> animSpritesQ;        // 8
-    [SerializeField] private List<Sprite> animSpritesJ;        // 9
-    [SerializeField] private List<Sprite> animSpritesTen;      // 10
-    [SerializeField] private List<Sprite> animSpritesNine;     // 11
-    [SerializeField] private List<Sprite> animSpritesScatter;  // 12
+    [SerializeField] private List<Sprite> animSpritesBonus;       // 0
+    [SerializeField] private List<Sprite> animSpritesDouble;      // 1
+    [SerializeField] private List<Sprite> animSpritesRed7;        // 2
+    [SerializeField] private List<Sprite> animSpritesBell;        // 3
+    [SerializeField] private List<Sprite> animSpritesB3R;         // 4
+    [SerializeField] private List<Sprite> animSpritesB2R;         // 5
+    [SerializeField] private List<Sprite> animSpritesB1R;         // 6
+    [SerializeField] private List<Sprite> animSpritesWatermelon;  // 7
+    [SerializeField] private List<Sprite> animSpritesOrange;      // 8
+    [SerializeField] private List<Sprite> animSpritesPlum;        // 9
+    [SerializeField] private List<Sprite> animSpritesCherry;      // 10
 
     private List<Sprite>[] animationSpriteArrays;
 
@@ -73,12 +69,12 @@ public class SlotView : MonoBehaviour
 
     [Header("Win Animation Settings")]
     [SerializeField] private float winSymbolLoopDuration = 1.2f;
-    [Tooltip("Scale of the animated symbol image per symbol id (element 0 = id 0 ... element 12 = id 12). 1 = no change.")]
-    [SerializeField] private float[] winAnimSymbolScale = { 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f };
+    [Tooltip("Scale of the animated symbol image per symbol id (element 0 = id 0 ... element 10 = id 10). 1 = no change.")]
+    [SerializeField] private float[] winAnimSymbolScale = { 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f, 1f };
 
     [Header("Win Sounds")]
-    [Tooltip("Symbol ids that play the framed-symbol win sound when they are among the winning cells (0 Wild, 1 Car, 2 Boat, 3 Watch, 4 Diamond, 5 Cash, 12 Scatter)")]
-    [SerializeField] private int[] framedSymbolIds = { 0, 1, 2, 3, 4, 5, 12 };
+    [Tooltip("Symbol ids that play the framed-symbol win sound when they are among the winning cells (0 Bonus, 1 Double)")]
+    [SerializeField] private int[] framedSymbolIds = { 0, 1 };
 
     [Header("Static Symbol Win Pulse (fallback when a symbol has no win animation frames)")]
     [SerializeField] private float staticSymbolBoxScale = 0.7f;
@@ -89,8 +85,8 @@ public class SlotView : MonoBehaviour
     [SerializeField] private TMPro.TMP_Text phase1TotalWinText;
 
     [Header("Win Line Cycle")]
-    [Tooltip("Line1..Line15 under Winlines, in order (element 0 = Line1)")]
-    [SerializeField] private GameObject[] paylineObjects = new GameObject[15];
+    [Tooltip("Line1..Line20 under Winlines, in order (element 0 = Line1)")]
+    [SerializeField] private GameObject[] paylineObjects = new GameObject[20];
     [SerializeField] private TMPro.TMP_Text winLineTextUp;
     [SerializeField] private TMPro.TMP_Text winLineTextDown;
     [SerializeField] private float phase1Duration = 1.5f;
@@ -108,6 +104,47 @@ public class SlotView : MonoBehaviour
     [Tooltip("GameObject references for win animations. Each should have an ImageAnimation component attached.")]
     [SerializeField] private ColumnOverlays[] winAnimationColumns = new ColumnOverlays[5];
 
+
+    [Header("Win Border (base game win presentation)")]
+    [Tooltip("If ON and Win Border Sprites has entries, wins show a pulsing border on the winning cells instead of symbol animations. Turn OFF to use the old symbol win animations.")]
+    [SerializeField] private bool useWinBorders = true;
+    [Tooltip("The border sprites (sq_1 to sq_4). One is picked at random for each win and used on all winning cells.")]
+    [SerializeField] private Sprite[] winBorderSprites;
+    [Tooltip("Name of the border child under each win cell (same name on all 15 cells)")]
+    [SerializeField] private string winBorderChildName = "WinBorder";
+    [Range(0f, 1f)]
+    [SerializeField] private float winBorderMinAlpha = 0.35f;
+    [Tooltip("Seconds for one dim or one brighten leg of the pulse")]
+    [SerializeField] private float winBorderPulseLegDuration = 0.5f;
+
+    private int currentWinBorderIndex = -1;
+
+    [Header("Per-Line Win Presentation (borders per line + animated line win text)")]
+    [Tooltip("If ON (and win borders are active), the line cycle shows each winning line with its own random border and the animated win text on that line's leftmost winning cell. OFF = the old line cycle.")]
+    [SerializeField] private bool useLineWinPresentation = true;
+    [Tooltip("ON = the total win text is shown at the start and end of the win presentation (old behaviour). Turn OFF for this game.")]
+    [SerializeField] private bool showTotalWinAtPhase1 = true;
+    [Tooltip("Seconds for the line win text to grow from nothing to full size")]
+    [SerializeField] private float lineTextGrowDuration = 0.25f;
+    [Tooltip("Seconds for the quick size pulse after growing")]
+    [SerializeField] private float lineTextPulseDuration = 0.2f;
+    [SerializeField] private float lineTextPulseScale = 1.15f;
+    [Tooltip("Seconds for the rotate-and-shrink spiral at the end")]
+    [SerializeField] private float lineTextSpiralDuration = 0.5f;
+    [Tooltip("Full turns during the spiral (negative = other direction)")]
+    [SerializeField] private float lineTextSpiralTurns = 1f;
+    [Tooltip("ON = the line win text is moved onto the centre of the leftmost winning cell of the line. OFF = the texts stay where they are in the scene.")]
+    [SerializeField] private bool snapLineTextToCell = true;
+    [Tooltip("How many size pulses after the text has grown (each pulse takes Line Text Pulse Duration)")]
+    [SerializeField] private int lineTextPulseCount = 2;
+
+    [Header("Logo Texts (base game)")]
+    [Tooltip("LT1: the normal text ('Choose number of points...'). Shown at start and when a spin begins.")]
+    [SerializeField] private GameObject logoNormalText;
+    [Tooltip("LT2: the win text ('You're a winner! You have won ...'). Shown when the base game spin wins.")]
+    [SerializeField] private GameObject logoWinText;
+    [Tooltip("The TMP text inside LT2 that shows the win amount (WinAmountTextLogo)")]
+    [SerializeField] private TMPro.TMP_Text logoWinAmountText;
 
     [Header("Symbol Info Card")]
     [SerializeField] private SymbolInfoCard symbolInfoCard;
@@ -194,6 +231,7 @@ public class SlotView : MonoBehaviour
         CacheOriginalWinBoxPositions();
         DisableAllOverlays();
         SetupSymbolButtons();
+        ShowLogoNormalText();
     }
 
     internal void DisableAllOverlays()
@@ -343,35 +381,31 @@ public class SlotView : MonoBehaviour
 
     private void BuildSymbolSpriteArray()
     {
-        symbolSprites = new Sprite[13];
-        symbolSprites[0] = spriteWild;
-        symbolSprites[1] = spriteCar;
-        symbolSprites[2] = spriteBoat;
-        symbolSprites[3] = spriteWatch;
-        symbolSprites[4] = spriteDiamond;
-        symbolSprites[5] = spriteCash;
-        symbolSprites[6] = spriteA;
-        symbolSprites[7] = spriteK;
-        symbolSprites[8] = spriteQ;
-        symbolSprites[9] = spriteJ;
-        symbolSprites[10] = spriteTen;
-        symbolSprites[11] = spriteNine;
-        symbolSprites[12] = spriteScatter;
+        symbolSprites = new Sprite[11];
+        symbolSprites[0] = spriteBonus;
+        symbolSprites[1] = spriteDouble;
+        symbolSprites[2] = spriteRed7;
+        symbolSprites[3] = spriteBell;
+        symbolSprites[4] = spriteB3R;
+        symbolSprites[5] = spriteB2R;
+        symbolSprites[6] = spriteB1R;
+        symbolSprites[7] = spriteWatermelon;
+        symbolSprites[8] = spriteOrange;
+        symbolSprites[9] = spritePlum;
+        symbolSprites[10] = spriteCherry;
 
-        animationSpriteArrays = new List<Sprite>[13];
-        animationSpriteArrays[0] = animSpritesWild;
-        animationSpriteArrays[1] = animSpritesCar;
-        animationSpriteArrays[2] = animSpritesBoat;
-        animationSpriteArrays[3] = animSpritesWatch;
-        animationSpriteArrays[4] = animSpritesDiamond;
-        animationSpriteArrays[5] = animSpritesCash;
-        animationSpriteArrays[6] = animSpritesA;
-        animationSpriteArrays[7] = animSpritesK;
-        animationSpriteArrays[8] = animSpritesQ;
-        animationSpriteArrays[9] = animSpritesJ;
-        animationSpriteArrays[10] = animSpritesTen;
-        animationSpriteArrays[11] = animSpritesNine;
-        animationSpriteArrays[12] = animSpritesScatter;
+        animationSpriteArrays = new List<Sprite>[11];
+        animationSpriteArrays[0] = animSpritesBonus;
+        animationSpriteArrays[1] = animSpritesDouble;
+        animationSpriteArrays[2] = animSpritesRed7;
+        animationSpriteArrays[3] = animSpritesBell;
+        animationSpriteArrays[4] = animSpritesB3R;
+        animationSpriteArrays[5] = animSpritesB2R;
+        animationSpriteArrays[6] = animSpritesB1R;
+        animationSpriteArrays[7] = animSpritesWatermelon;
+        animationSpriteArrays[8] = animSpritesOrange;
+        animationSpriteArrays[9] = animSpritesPlum;
+        animationSpriteArrays[10] = animSpritesCherry;
     }
 
     private void InitializeReels()
@@ -443,7 +477,7 @@ public class SlotView : MonoBehaviour
         var reel = reelImagesList[columnIndex];
         if (reel.images == null || reel.images.Count < 14) return;
 
-        List<int> fillerIds = new List<int> { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 6, 7, 8, 9, 10, 11 };
+        List<int> fillerIds = new List<int> { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 7, 8, 9, 10 };
         for (int i = fillerIds.Count - 1; i > 0; i--)
         {
             int r = Random.Range(0, i + 1);
@@ -500,6 +534,7 @@ public class SlotView : MonoBehaviour
         if (symbolInfoCard != null) symbolInfoCard.HideCard();
 
         isSpinning = true;
+        ShowLogoNormalText();
         KillAllTweens();
 
         for (int i = 0; i < reelCurveIntensity.Length; i++)
@@ -748,7 +783,7 @@ public class SlotView : MonoBehaviour
         if (currentDisplayMatrix != null && columnIndex < currentDisplayMatrix.Count)
         {
             bool hasWild = false;
-            int wildId = gameManager?.gameConfig != null ? gameManager.gameConfig.wildSymbolId : 10;
+            int wildId = gameManager?.gameConfig != null ? gameManager.gameConfig.wildSymbolId : 1;
             foreach (int sym in currentDisplayMatrix[columnIndex])
             {
                 if (sym == wildId) hasWild = true;
@@ -891,7 +926,9 @@ public class SlotView : MonoBehaviour
         }
 
         bool inFreeGames = gameManager != null && gameManager.isInFreeSpins;
-        if (!inFreeGames) ShowPhase1TotalWin(totalWinAmount);
+        PickWinBorder();
+        if (!inFreeGames) ShowLogoWinText(totalWinAmount);
+        if (!inFreeGames && showTotalWinAtPhase1) ShowPhase1TotalWin(totalWinAmount);
 
         if (playWinSound)
         {
@@ -913,7 +950,10 @@ public class SlotView : MonoBehaviour
         {
             StartContinuousWinAnimation(flatPositions);
             onComplete?.Invoke();
-            yield return RunWinLineCycle(winLines, flatPositions, totalWinAmount);
+            if (useLineWinPresentation && WinBordersActive())
+                yield return RunWinLineCycleBordered(winLines, flatPositions, totalWinAmount);
+            else
+                yield return RunWinLineCycle(winLines, flatPositions, totalWinAmount);
         }
     }
 
@@ -966,6 +1006,129 @@ public class SlotView : MonoBehaviour
         StartContinuousWinAnimation(allPositions);
         ShowPhase1TotalWin(totalWinAmount);
     }
+
+    #region Per-Line Win Presentation
+
+    private IEnumerator RunWinLineCycleBordered(List<WinLine> winLines, HashSet<int> allPositions, double totalWinAmount)
+    {
+        yield return new WaitForSeconds(phase1Duration);
+
+        // lineId < 0 (scatter) is not part of this cycle; its cells stay in the all-wins view only
+        List<WinLine> cycleLines = new List<WinLine>();
+        foreach (var line in winLines)
+        {
+            if (line != null && line.lineId >= 0 && line.positions != null && line.positions.Count > 0)
+                cycleLines.Add(line);
+        }
+        if (cycleLines.Count == 0) yield break;
+
+        // the border chosen at the start of the win is used again for the all-wins view at the end
+        int allWinsBorderIndex = currentWinBorderIndex;
+
+        // each line gets its own random border, the same one in every cycle
+        int[] lineBorders = new int[cycleLines.Count];
+        for (int i = 0; i < lineBorders.Length; i++)
+        {
+            lineBorders[i] = Random.Range(0, winBorderSprites.Length);
+        }
+
+        for (int cycle = 0; cycle < lineCycleCount; cycle++)
+        {
+            for (int i = 0; i < cycleLines.Count; i++)
+            {
+                WinLine line = cycleLines[i];
+                KillWinTweens(false);
+                currentWinBorderIndex = lineBorders[i];
+                StartContinuousWinAnimation(line.positions);
+                ShowLineWinText(line);
+                yield return new WaitForSeconds(lineCycleDuration);
+            }
+        }
+
+        KillWinTweens(false);
+        currentWinBorderIndex = allWinsBorderIndex;
+        StartContinuousWinAnimation(allPositions);
+        if (showTotalWinAtPhase1) ShowPhase1TotalWin(totalWinAmount);
+    }
+
+    private void ShowLineWinText(WinLine line)
+    {
+        if (line == null || line.positions == null || line.positions.Count == 0) return;
+
+        int reelCount = (gameManager != null && gameManager.gameConfig != null) ? gameManager.gameConfig.reelCount : 5;
+        if (reelCount <= 0) return;
+
+        // leftmost winning cell of the line decides the row: row 0 = UP, row 1 = MID, row 2 = DOWN
+        int bestCol = int.MaxValue;
+        int bestRow = 1;
+        foreach (int flatIndex in line.positions)
+        {
+            int row = flatIndex / reelCount;
+            int col = flatIndex % reelCount;
+            if (col < bestCol)
+            {
+                bestCol = col;
+                bestRow = row;
+            }
+        }
+        if (bestCol == int.MaxValue) return;
+
+        TMPro.TMP_Text text = phase1TotalWinText;
+        if (bestRow == 0 && winLineTextUp != null) text = winLineTextUp;
+        else if (bestRow == 2 && winLineTextDown != null) text = winLineTextDown;
+        if (text == null) return;
+
+        text.text = FormatWinSpriteText(line.winAmount);
+        if (snapLineTextToCell) SnapTextToWinCell(text.transform, bestCol, bestRow);
+        AnimateLineWinText(text.transform);
+    }
+
+    private void SnapTextToWinCell(Transform tr, int col, int row)
+    {
+        if (tr == null) return;
+
+        GameObject cell = WinBox(winAnimationColumns, col, row);
+        if (cell == null) return;
+
+        // use the border (it hugs the symbol); fall back to the win cell itself
+        RectTransform target = null;
+        Image border = FindWinBorderImage(cell);
+        if (border != null) target = border.rectTransform;
+        if (target == null) target = cell.transform as RectTransform;
+        if (target == null) return;
+
+        Vector3 worldCenter = target.TransformPoint(target.rect.center);
+        tr.position = new Vector3(worldCenter.x, worldCenter.y, tr.position.z);
+    }
+
+    private void AnimateLineWinText(Transform tr)
+    {
+        if (tr == null) return;
+
+        tr.DOKill();
+        tr.localRotation = Quaternion.identity;
+        tr.localScale = Vector3.zero;
+        tr.gameObject.SetActive(true);
+
+        float grow = Mathf.Max(0.01f, lineTextGrowDuration);
+        float pulse = Mathf.Max(0.02f, lineTextPulseDuration);
+        float spiral = Mathf.Max(0.01f, lineTextSpiralDuration);
+
+        Sequence seq = DOTween.Sequence();
+        seq.Append(tr.DOScale(1f, grow).SetEase(Ease.OutBack));
+        int pulses = Mathf.Max(1, lineTextPulseCount);
+        for (int p = 0; p < pulses; p++)
+        {
+            seq.Append(tr.DOScale(lineTextPulseScale, pulse * 0.5f).SetEase(Ease.InOutSine));
+            seq.Append(tr.DOScale(1f, pulse * 0.5f).SetEase(Ease.InOutSine));
+        }
+        // (the second half of each pulse is inside the pulse loop above)
+        seq.Append(tr.DOScale(0f, spiral).SetEase(Ease.InBack));
+        seq.Join(tr.DOLocalRotate(new Vector3(0f, 0f, 360f * lineTextSpiralTurns), spiral, RotateMode.FastBeyond360).SetEase(Ease.InQuad));
+        winTweens.Add(seq);
+    }
+
+    #endregion
 
     private void ShowWinLineCycleVisuals(WinLine line)
     {
@@ -1077,6 +1240,13 @@ public class SlotView : MonoBehaviour
     }
 
     private IEnumerator AnimateWinPositionsSingleLoop(IEnumerable<int> flatPositions)
+    {
+        if (WinBordersActive())
+            return AnimateWinBordersSingleLoop(flatPositions);
+        return AnimateWinPositionsSingleLoopLegacy(flatPositions);
+    }
+
+    private IEnumerator AnimateWinPositionsSingleLoopLegacy(IEnumerable<int> flatPositions)
     {
         if (flatPositions == null) yield break;
 
@@ -1200,6 +1370,16 @@ public class SlotView : MonoBehaviour
 
     private void StartContinuousWinAnimation(IEnumerable<int> flatPositions)
     {
+        if (WinBordersActive())
+        {
+            StartContinuousWinBorders(flatPositions);
+            return;
+        }
+        StartContinuousWinAnimationLegacy(flatPositions);
+    }
+
+    private void StartContinuousWinAnimationLegacy(IEnumerable<int> flatPositions)
+    {
         if (flatPositions == null) return;
 
         int reelCount = (gameManager != null && gameManager.gameConfig != null) ? gameManager.gameConfig.reelCount : 3;
@@ -1278,6 +1458,138 @@ public class SlotView : MonoBehaviour
             imageAnim.StartAnimation();
         }
     }
+
+    #region Win Borders
+
+    private bool WinBordersActive()
+    {
+        return useWinBorders && winBorderSprites != null && winBorderSprites.Length > 0;
+    }
+
+    private void PickWinBorder()
+    {
+        if (!WinBordersActive())
+        {
+            currentWinBorderIndex = -1;
+            return;
+        }
+        currentWinBorderIndex = Random.Range(0, winBorderSprites.Length);
+    }
+
+    private Image FindWinBorderImage(GameObject cell)
+    {
+        if (cell == null) return null;
+        Transform t = cell.transform.Find(winBorderChildName);
+        if (t == null) return null;
+        return t.GetComponent<Image>();
+    }
+
+    private bool ShowWinBorder(GameObject cell, bool loop)
+    {
+        if (cell == null) return false;
+
+        Image border = FindWinBorderImage(cell);
+        if (border == null)
+        {
+            Debug.LogWarning($"[SlotView] No '{winBorderChildName}' Image found under win cell '{cell.name}'");
+            return false;
+        }
+
+        if (currentWinBorderIndex < 0 || currentWinBorderIndex >= winBorderSprites.Length) PickWinBorder();
+        if (currentWinBorderIndex < 0) return false;
+
+        Sprite borderSprite = winBorderSprites[currentWinBorderIndex];
+        if (borderSprite == null) return false;
+
+        border.DOKill();
+        border.sprite = borderSprite;
+        border.raycastTarget = false;
+        border.enabled = true;
+
+        cell.SetActive(true);
+        border.gameObject.SetActive(true);
+
+        Color c = border.color;
+        border.color = new Color(c.r, c.g, c.b, 1f);
+
+        float leg = Mathf.Max(0.05f, winBorderPulseLegDuration);
+        Tween pulse = DOTween.To(
+                () => border.color.a,
+                a => { Color cc = border.color; cc.a = a; border.color = cc; },
+                winBorderMinAlpha,
+                leg)
+            .SetEase(Ease.InOutSine)
+            .SetLoops(loop ? -1 : 2, LoopType.Yoyo)
+            .SetTarget(border);
+        winTweens.Add(pulse);
+        return true;
+    }
+
+    private int ShowWinBordersForPositions(IEnumerable<int> flatPositions, bool loop)
+    {
+        if (flatPositions == null) return 0;
+
+        int reelCount = (gameManager != null && gameManager.gameConfig != null) ? gameManager.gameConfig.reelCount : 5;
+        int rowLimit = (gameManager != null && gameManager.gameConfig != null) ? gameManager.gameConfig.rowCount : 3;
+        if (reelCount <= 0) return 0;
+
+        if (winAnimationParent && !winAnimationParent.activeSelf)
+        {
+            winAnimationParent.SetActive(true);
+        }
+
+        int shown = 0;
+        foreach (int flatIndex in flatPositions)
+        {
+            int row = flatIndex / reelCount;
+            int col = flatIndex % reelCount;
+
+            if (col < 0 || col >= 5 || row < 0 || row >= rowLimit) continue;
+
+            GameObject cell = WinBox(winAnimationColumns, col, row);
+            if (cell == null) continue;
+
+            if (ShowWinBorder(cell, loop)) shown++;
+        }
+        return shown;
+    }
+
+    private void StartContinuousWinBorders(IEnumerable<int> flatPositions)
+    {
+        if (flatPositions == null) return;
+        if (currentWinBorderIndex < 0) PickWinBorder();
+        ShowWinBordersForPositions(flatPositions, true);
+    }
+
+    private IEnumerator AnimateWinBordersSingleLoop(IEnumerable<int> flatPositions)
+    {
+        if (flatPositions == null) yield break;
+        if (currentWinBorderIndex < 0) PickWinBorder();
+        ShowWinBordersForPositions(flatPositions, false);
+        yield return new WaitForSeconds(Mathf.Max(0.05f, winBorderPulseLegDuration) * 2f + 0.05f);
+    }
+
+    #endregion
+
+    #region Logo Texts
+
+    private void ShowLogoNormalText()
+    {
+        if (logoWinText != null) logoWinText.SetActive(false);
+        if (logoNormalText != null) logoNormalText.SetActive(true);
+    }
+
+    private void ShowLogoWinText(double winAmount)
+    {
+        if (logoWinAmountText != null)
+        {
+            logoWinAmountText.text = winAmount.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
+        }
+        if (logoNormalText != null) logoNormalText.SetActive(false);
+        if (logoWinText != null) logoWinText.SetActive(true);
+    }
+
+    #endregion
 
     private void ShowPhase1TotalWin(double totalWinAmount)
     {

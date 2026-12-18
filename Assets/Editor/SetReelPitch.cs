@@ -6,7 +6,7 @@ public static class SetReelPitch
     [MenuItem("Tools/Set Reel Pitch")]
     static void Run()
     {
-        float pitch = 224f;
+        float pitch = 240f;
         float caseStopY = 160f; // must match SlotView's case1StopY
         foreach (var reel in Selection.transforms)
         {

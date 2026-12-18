@@ -118,11 +118,11 @@ public class OCController : MonoBehaviour
 
         if (landscapeBackground != null)
         {
-            landscapeBackground.SetActive(!isMobilePortrait);
+            //landscapeBackground.SetActive(!isMobilePortrait);
         }
         if (portraitBackground != null)
         {
-            portraitBackground.SetActive(isMobilePortrait);
+            //portraitBackground.SetActive(isMobilePortrait);
         }
 
         if (landscapeOnlyObjects != null)
@@ -236,7 +236,7 @@ public class OCController : MonoBehaviour
             }
         }
 
-        if (infoPageScrollObject != null)
+        /*if (infoPageScrollObject != null)
         {
             float targetHeight = isMobilePortrait ? 1920f : 1080f;
             Vector2 targetScrollSize = new Vector2(infoPageScrollObject.sizeDelta.x, targetHeight);
@@ -264,7 +264,7 @@ public class OCController : MonoBehaviour
             {
                 guideScrollObject.sizeDelta = targetScrollSize;
             }
-        }
+        }*/
     }
 
     private void KillActiveTweens()
